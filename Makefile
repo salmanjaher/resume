@@ -4,6 +4,7 @@
 #   make pdf      build build/Salman_Jaher_Resume.pdf only
 #   make readme   regenerate README.md only
 #   make open     build and open the PDF
+#   make watch    live preview in the browser, rebuilding on every save
 #   make site     assemble the GitHub Pages site in build/site (used by CI)
 #   make clean    delete build output
 
@@ -16,7 +17,7 @@ PAGES_URL ?= https://salmanjaher.github.io/resume
 
 # Never leave a half-written target behind if a recipe fails.
 .DELETE_ON_ERROR:
-.PHONY: all pdf readme open site clean
+.PHONY: all pdf readme open watch site clean
 
 all: pdf readme
 
@@ -41,6 +42,9 @@ README.md: $(TEX) scripts/tex2md.py
 
 open: pdf
 	open $(PDF)
+
+watch:
+	python3 scripts/preview.py --pdf $(PDF)
 
 site: pdf
 	@mkdir -p $(BUILD)/site
