@@ -1,0 +1,15 @@
+build/
+*.zip
+README.md.tmp
+/*.pdf
+.DS_Store
+
+# LaTeX byproducts if you ever build with latexmk/pdflatex instead of tectonic
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.toc

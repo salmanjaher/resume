@@ -1,0 +1,63 @@
+name: Build resume and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Tectonic packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: tectonic-${{ hashFiles('main.tex') }}
+          restore-keys: tectonic-
+
+      - name: Install Tectonic
+        uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build PDF and site
+        run: make site
+
+      - name: Check README.md matches main.tex
+        run: |
+          # A converter problem should never block publishing the PDF.
+          if ! make -B readme; then
+            echo "::warning::scripts/tex2md.py failed; README.md was not checked."
+          elif ! git diff --quiet README.md; then
+            echo "::warning file=README.md::README.md is out of date with main.tex. Run 'make' locally and commit the result."
+            git --no-pager diff README.md
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

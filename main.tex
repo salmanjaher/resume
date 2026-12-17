@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[left=0.5in, right=0.5in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{iftex}
+\ifXeTeX % Tectonic (local `make` and GitHub Actions)
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[ % Times clone with full Unicode coverage
+    Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\else % pdfLaTeX (Overleaf)
+  \usepackage{mathptmx}
+\fi
+\fancypagestyle{plain}{
+  \fancyhf{} % clear all header and footer fields
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{plain}
+
+
+
+% Form atting sections and subsections
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+
+% Custom commands for address and name
+\newcommand{\name}[1]{\begin{center}\textbf{\Huge #1}\end{center}}
+\newcommand{\address}[1]{\begin{center}\small #1\end{center}}
+
+% Reduce space between items
+\setlist{nosep}
+
+% Reduce space between sections
+\titlespacing{\section}{0pt}{.75ex}{0.5ex}
+\titlespacing{\subsection}{0pt}{0.5ex}{0.25ex}
+
+\begin{document}
+
+\name{Salman Jaher}
+\vspace{-3ex}
+\address{408-621-4393 $\cdot$ \href{mailto:salmanjaher1@gmail.com}{salmanjaher1@gmail.com} $\cdot$  New York, NY}
+\vspace{-3ex}
+
+
+\section{Education}
+\noindent
+\textbf{The University of Texas at Dallas} $|$ Richardson, TX \hfill Dec 2023 - May 2025 \\
+Master of Science in Computer Science \hfill \textbf{GPA 3.7/4.0}   \\
+\textbf{The University of Texas at Dallas} $|$ Richardson, TX \hfill Aug 2020 - Dec 2023 \\
+Bachelor of Science in Computer Science \hfill \textbf{GPA 3.8/4.0}  \\
+\textbf{Relevant Courses:} Machine Learning, Artificial Intelligence, Natural Language Processing, Advanced Algorithm Analysis, Data Structures, Big Data Management, Quantum Computing, C/C++ Programming in Unix, Computer Architecture
+
+\section{Programming Languages and Technologies}
+\noindent
+\textbf{Languages:} Python, Java, Kotlin, Go, C++, C, SQL, JavaScript, TypeScript, HTML, CSS, Swift, MIPS Assembly \\
+\textbf{Frameworks and Tools:} Git, AWS, Firebase, PostgreSQL, NewRelic, Node.js, React.js, TailwindCSS, Express.js, Linux, Jenkins, UNIX, Bash, Arduino, Jira, Databricks, Snowflake, Open Telemetry, Jetpack Compose
+
+\section{Experience}
+\noindent
+\textbf{Capital One Android Engineer} $|$ New York, NY \hfill August 2025 - Present
+\begin{itemize}[leftmargin=0.5in]
+    \item Engineer a core Android plugin enabling users to securely link external financial accounts, streamlining the process of transferring direct deposits and recurring payments to Capital One
+    \item Develop scalable code using modern Android technologies like Kotlin and Jetpack Compose, to ensure a secure and reliable experience for managing sensitive financial data
+    \item Collaborate with cross-functional product, design, and backend teams to create a seamless and intuitive user journey for account aggregation, significantly reducing friction in the customer on boarding process
+\end{itemize}
+
+\noindent
+\textbf{Capital One Technology Internship} $|$ Chicago, IL \hfill June 2024 - August 2024
+\begin{itemize}[leftmargin=0.5in]
+    \item Enabled Open-Telemetry and NewRelic to monitor the secured card returns process, providing actionable metrics on internal systems and enhancing the reliability of system performance
+    \item Developed a dashboard using Go and React, providing real-time analytics and insights on the returns process
+    \item Collaborated with teams to integrate various monitoring tools for seamless data flow and system optimization
+\end{itemize}
+
+\noindent
+\textbf{Capital One Technology Internship} $|$ New York, NY  \hfill June 2023 - August 2023
+\begin{itemize}[leftmargin=0.5in]
+    \item Developed a machine learning model to deliver shopping offers to over 150k daily users accurately
+    \item Implemented a targeted offer system that personalized promotions based on user purchases, resulting in a 64\% increase in average revenue per user and a 66\% improvement in purchase prediction accuracy
+    \item Utilized various cloud computing tools to train and update models in real-time to maximize model accuracy
+\end{itemize}
+
+\noindent
+\textbf{Capital One Early Technology Internship} $|$ McLean, VA \hfill June 2022 - August 2022
+\begin{itemize}[leftmargin=0.5in]
+    \item Collaborated with a team of 5 to implement NewRelic Distributed Tracing in various Capital One services
+    \item Orchestrated seamless communication channels across cross-functional teams, facilitating peer learning and growth, resulting in decreased rework and increased knowledge sharing
+    \item Attended a 5-week boot camp aimed toward the training and teaching of essential software engineering tools
+\end{itemize}
+
+\section{Projects}
+
+\noindent
+\textbf{HackPortal} $|$ TypeScript, Next.js, Firebase, React, TailwindCSS \hfill May 2022 - May 2025
+\begin{itemize}[leftmargin=0.5in]
+    \item Developed an open-source platform to streamline hackathon management with tools for registration and check-in
+    \item Enabled organizers to tailor HackPortal with custom features and integrations to enhance hackathon experience
+\end{itemize}
+
+\noindent
+\textbf{EnvSetup} $|$ Bash, Powershell, Markdown \hfill July 2023
+\begin{itemize}[leftmargin=0.5in]
+    \item Constructed an interactive terminal-based installer for programmers to help set up new devices for programming
+    \item Implemented automatic architecture and operating system verification to ensure proper installation of software
+\end{itemize}
+
+\noindent
+
+\section{Activities}
+\noindent
+\textbf{HackUTD Co-Director} $|$ Richardson, TX \hfill May 2022 - Dec 2024
+\begin{itemize}[leftmargin=0.5in]
+    \item Spearheaded the organization of HackUTD, the largest 24-hour hackathon in North America, attracting 1100+ \\ participants from diverse backgrounds
+    \item Led a team of 33 organizers in managing logistics, sponsorships, marketing, and participant experience, ensuring a smooth and successful event
+\end{itemize}
+
+\end{document}
